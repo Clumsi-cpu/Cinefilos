@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de película - Cinefilos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="contenedor">
+      <div class="nav-izquierda">
+        <div class="logo">
+          <img src="logo.png" alt="Logo">
+          <span>CINEFILOS</span>
+        </div>
+      </div>
+
+      <nav class="nav-centro">
+        <ul>
+          <li><a href="index.html">INICIO</a></li>
+          <li><a href="cartelera.html">CARTELERA</a></li>
+          <li><a href="ayuda.html">AYUDA</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-derecha">
+        <label for="icono-busqueda" class="icono-busqueda">
+          <img src="search.png" alt="Buscar">
+        </label>
+        <input type="checkbox" id="icono-busqueda">
+        <div class="caja-busqueda">
+          <input type="text" id="buscador" placeholder="Buscar película...">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO DETALLE -->
+  <main class="detalle-pelicula">
+    <div class="detalle-contenedor">
+
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="detalle-imagen">
+        <img src="img-de-ejemploazul.jpg" alt="Título de ejemplo">
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div class="detalle-info">
+        <h1>Chainsaw Man: La Película</h1>
+
+        <p class="detalle-datos">
+          <strong>Género:</strong> Acción / Fantasía · 
+          <strong>Duración:</strong> 120 min · 
+          <strong>Clasificación:</strong> +16
+        </p>
+
+        <p class="detalle-sinopsis">
+          Denji, un joven cazador de demonios, se fusiona con su demonio motosierra Pochita
+          y se convierte en Chainsaw Man, enfrentando amenazas cada vez más peligrosas
+          mientras intenta llevar una vida relativamente normal.
+        </p>
+
+        <div class="detalle-botones">
+          <a href="index.html" class="btn-volver">← Volver a la cartelera</a>
+          <a href="tickets.html" class="btn-comprar">Comprar entradas</a>
+        </div>
+
+        <!-- TRAILER -->
+        <div class="detalle-video">
+          <h2>Tráiler oficial</h2>
+          <div class="video-contenedor">
+            <iframe
+              src="https://www.youtube.com/embed/wt6RJMJPank"
+              title="Tráiler oficial"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- DATOS TÉCNICOS -->
+  <section class="datos-tecnicos">
+    <h2>Datos técnicos</h2>
+    <ul>
+      <li><strong>Director:</strong> Tatsuki Fujimoto</li>
+      <li><strong>Guion:</strong> Hiroshi Seko</li>
+      <li><strong>País:</strong> Japón</li>
+      <li><strong>Duración:</strong> 120 minutos</li>
+      <li><strong>Género:</strong> Acción / Fantasía</li>
+      <li><strong>Idioma original:</strong> Japonés</li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pie-pagina">
+    <div class="contenedor-footer">
+      <div class="columna">
+        <h3>Cinefilos</h3>
+        <p>Tu espacio para descubrir los últimos estrenos, clásicos y próximos lanzamientos.</p>
+      </div>
+
+      <div class="columna">
+        <h3>Enlaces rápidos</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="cartelera.html">Cartelera</a></li>
+          <li><a href="ayuda.html">Ayuda</a></li>
+        </ul>
+      </div>
+
+      <div class="columna">
+        <h3>Contacto</h3>
+        <p>📍 Buenos Aires, Argentina</p>
+        <p>📧 contacto@cinefilos.com</p>
+      </div>
+    </div>
+
+    <div class="copy">
+      <p>&copy; 2025 Cinefilos — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

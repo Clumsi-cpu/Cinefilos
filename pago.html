@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Datos personales - Cinefilos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <!-- navbar -->
+  </header>
+
+  <div class="pasos-compra">
+    <span class="paso">1. Tickets</span>
+    <span class="paso">2. Ubicaciones</span>
+    <span class="paso activo">3. Datos</span>
+  </div>
+
+  <main class="contenedor-compra">
+    <section class="bloque-compra">
+      <h2>Datos personales y pago</h2>
+<p>Completá tus datos personales y los de la tarjeta. Te enviaremos la factura y los tickets al correo indicado.</p>
+
+<form class="form-datos" onsubmit="event.preventDefault(); alert('Compra simulada. Los datos se enviarán al servidor en la versión completa.');">
+
+  <h3>Datos personales</h3>
+
+  <label for="nombre">Nombre y apellido*</label>
+  <input type="text" id="nombre" required placeholder="Ej: Juan Pérez">
+
+  <label for="email">Correo electrónico*</label>
+  <input type="email" id="email" required placeholder="ejemplo@correo.com">
+
+  <label for="telefono">Teléfono*</label>
+  <input type="tel" id="telefono" required placeholder="Ej: +54 9 11 1234 5678">
+
+  <h3>Datos de la tarjeta</h3>
+
+  <label for="tarjeta">Número de tarjeta*</label>
+  <input type="text" id="tarjeta" maxlength="19" required placeholder="XXXX XXXX XXXX XXXX">
+
+  <label for="nombre-titular">Nombre del titular*</label>
+  <input type="text" id="nombre-titular" required placeholder="Como figura en la tarjeta">
+
+  <div class="fila-pago">
+    <div>
+      <label for="vencimiento">Vencimiento*</label>
+      <input type="text" id="vencimiento" maxlength="5" required placeholder="MM/AA">
+    </div>
+    <div>
+      <label for="cvv">CVV*</label>
+      <input type="password" id="cvv" maxlength="4" required placeholder="***">
+    </div>
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" required>
+      He leído y acepto los términos y condiciones
+    </label>
+  </div>
+
+  <button type="submit" class="btn-continuar">Confirmar compra</button>
+</form>
+
+    </section>
+
+    <aside class="resumen-compra">
+      <h3>Resumen</h3>
+      <p><strong>Película:</strong> Chainsaw Man: Arco de Reze Subt</p>
+      <p><strong>Cine:</strong> Recoleta 7</p>
+      <p><strong>Fecha:</strong> Mié. 5 Nov. 22:00</p>
+      <p><strong>Asientos:</strong> I19, I20</p>
+      <p><strong>Entradas:</strong> 2 x Promo 50%</p>
+      <hr style="border-color:#333; margin:10px 0;">
+      <p><strong>Subtotal:</strong> $ 15.600,00</p>
+      <p><strong>Cargo adm.:</strong> $ 1.600,00</p>
+      <p><strong>Total:</strong> $ 17.200,00</p>
+    </aside>
+  </main>
+
+  <footer class="pie-pagina">
+    <!-- footer -->
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

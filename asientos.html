@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Elegir asientos - Cinefilos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <!-- navbar -->
+  </header>
+
+  <div class="pasos-compra">
+    <span class="paso">1. Tickets</span>
+    <span class="paso activo">2. Ubicaciones</span>
+    <span class="paso">3. Datos</span>
+  </div>
+
+  <main class="contenedor-compra">
+    <section class="bloque-compra">
+      <h2>Seleccione sus ubicaciones</h2>
+
+      <div class="mapa-asientos">
+        <div class="pantalla">PANTALLA</div>
+
+        <div class="grid-asientos">
+          <!-- Asientos simples, podés repetir más -->
+          <!-- Fila A -->
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <div class="asiento ocupado"></div>
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <div class="asiento ocupado"></div>
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <div class="asiento"></div>
+          <!-- duplicá bloques para simular más filas -->
+        </div>
+
+        <div class="leyenda-asientos">
+          <div class="leyenda-item">
+            <span class="asiento"></span> <span>Disponible</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="asiento ocupado"></span> <span>Ocupado</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="asiento seleccionado"></span> <span>Su ubicación</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="pago.html" class="btn-continuar">Continuar</a>
+    </section>
+
+    <aside class="resumen-compra">
+      <h3>Sus compras</h3>
+      <p><strong>Película:</strong> Chainsaw Man: Arco de Reze</p>
+      <p><strong>Cine:</strong> Recoleta 7</p>
+      <p><strong>Fecha:</strong> Mié. 5 Nov. 22:00</p>
+      <p><strong>Asientos:</strong> I19, I20 (ejemplo)</p>
+      <hr style="border-color:#333; margin:10px 0;">
+      <p><strong>Total:</strong> $ 15.600,00</p>
+    </aside>
+  </main>
+
+  <footer class="pie-pagina">
+    <!-- footer -->
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

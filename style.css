@@ -1,0 +1,839 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* === NAVBAR === */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center; /* centramos el contenedor */
+  z-index: 10;
+  transition:  0.3s ease;
+}
+
+.navbar.solid {
+  background-color: #1a1a1a;
+}
+
+/* Contenedor interior centrado y limitado */
+.navbar .contenedor {
+  width: 90%;
+  max-width: 1200px; /* igual que la cartelera */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0; /* padding solo vertical */
+}
+
+/* === LOGO === */
+.logo {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.3em;
+}
+
+.logo img {
+  width: 50px;
+  margin-right: 15px;
+}
+
+/* === NAV CENTRAL === */
+.nav-centro ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-centro a {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.nav-centro a:hover {
+  color: #FF6E58;
+}
+
+/* === BUSCADOR === */
+.nav-derecha {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icono-busqueda img {
+  width: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.icono-busqueda img:hover {
+  transform: scale(1.1);
+}
+
+#icono-busqueda {
+  display: none;
+}
+
+.caja-busqueda {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  display: none;
+}
+
+.caja-busqueda input {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  width: 180px;
+}
+
+/* Mostrar caja de búsqueda al activar */
+#icono-busqueda:checked ~ .caja-busqueda {
+  display: block;
+}
+
+/* === SLIDER === */
+.slider {
+  position: relative;
+  margin-top: 100px;
+  overflow: hidden;
+  height: 500px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  min-width: 100%;
+  transition: opacity 0.5s ease;
+  display: none;
+}
+
+.slide.active,
+.slide[style*="block"] {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Flechas */
+.anterior,
+.siguiente {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.anterior {
+  left: 20px;
+}
+
+.siguiente {
+  right: 20px;
+}
+
+.anterior img,
+.siguiente img {
+  width: 40px;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.anterior img:hover,
+.siguiente img:hover {
+  opacity: 1;
+}
+
+/* Puntos */
+.puntos {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.puntos span {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  opacity: 0.5;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.puntos span.activo {
+  opacity: 1;
+}
+
+/* === CARTELERA === */
+.cartelera {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ← 4 columnas fijas */
+  gap: 25px;
+  padding: 0 20px;
+}
+
+.pelicula {
+  display: block;
+  text-align: center;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+
+.pelicula img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.pelicula:hover {
+  transform: scale(1.05);
+}
+
+.pelicula h3 {
+  margin-top: 10px;
+  color: #FF6E58;
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+  color: #aaa;
+  font-size: 0.9em;
+}
+
+/* === SECCIÓN PRÓXIMOS ESTRENOS === */
+.proximos-estrenos {
+  background-color: #1b1b1b;
+  color: #ffffff;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.proximos-estrenos h2 {
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  color: #FF6E58;
+}
+
+.contenedor-slider {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slider-horizontal {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.proximos-estrenos .pelicula {
+  background-color: #242424;
+  border-radius: 10px;
+  min-width: 200px;
+  flex-shrink: 0;
+  text-align: center;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.proximos-estrenos .pelicula:hover {
+  transform: scale(1.05);
+}
+
+.proximos-estrenos .pelicula img {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+}
+
+.proximos-estrenos .pelicula p {
+  padding: 10px;
+  font-weight: 600;
+}
+
+.etiqueta {
+  position: absolute;
+  background-color: #FF6E58;
+  color: white;
+  padding: 5px 10px;
+  top: 10px;
+  left: 10px;
+  font-size: 0.8rem;
+  border-radius: 3px;
+}
+
+/* Botones de desplazamiento */
+.boton-slider {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.6);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+  z-index: 10;
+}
+
+.boton-slider:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+.anterior { left: 10px; }
+.siguiente { right: 10px; }
+
+/* Ocultar las barras de desplazamiento del slider */
+.slider-horizontal {
+  overflow-x: scroll;          /* mantiene el desplazamiento horizontal */
+  overflow-y: hidden;          /* evita barras verticales */
+  scrollbar-width: none;       /* oculta en Firefox */
+}
+
+.slider-horizontal::-webkit-scrollbar {
+  display: none;               /* oculta en Chrome, Edge y Safari */
+}
+/* === FOOTER === */
+.pie-pagina {
+  background-color: #0f0f0f;
+  color: #aaa;
+  padding-top: 40px;
+  font-size: 0.95rem;
+}
+
+.contenedor-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.pie-pagina h3 {
+  color: #FF6E58;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.pie-pagina p {
+  line-height: 1.6;
+}
+
+.pie-pagina ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pie-pagina ul li {
+  margin: 8px 0;
+}
+
+.pie-pagina a {
+  text-decoration: none;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+.pie-pagina a:hover {
+  color: #FF6E58;
+}
+
+/* Línea inferior */
+.copy {
+  text-align: center;
+  border-top: 1px solid #222;
+  padding: 15px;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/* === DETALLE DE PELÍCULA === */
+.detalle-pelicula {
+  margin-top: 120px; /* para que no tape el navbar fijo */
+  padding: 40px 20px 60px;
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.detalle-contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+}
+
+.detalle-imagen img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.detalle-info h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #FF6E58;
+}
+
+.detalle-datos {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.detalle-sinopsis {
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.detalle-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn-volver,
+.btn-comprar {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-volver {
+  background: #222;
+  color: #fff;
+}
+
+.btn-comprar {
+  background: #FF6E58;
+  color: #fff;
+}
+
+.btn-volver:hover {
+  background: #333;
+}
+
+.btn-comprar:hover {
+  background: #ff856f;
+}
+
+/* Responsive detalle */
+@media (max-width: 768px) {
+  .detalle-contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-pelicula {
+    margin-top: 100px;
+  }
+}
+
+/* === DATOS TÉCNICOS === */
+.datos-tecnicos {
+  margin-top: 40px;
+  padding: 20px;
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+.datos-tecnicos h2 {
+  color: #FF6E58;
+  margin-bottom: 15px;
+}
+
+.datos-tecnicos ul {
+  list-style: none;
+  padding: 0;
+  line-height: 1.8;
+}
+
+.datos-tecnicos li strong {
+  color: #fff;
+}
+
+/* === DISPONIBILIDAD === */
+.disponibilidad {
+  margin-top: 50px;
+}
+
+.disponibilidad h2 {
+  color: #FF6E58;
+  margin-bottom: 15px;
+}
+
+/* Filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.grupo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grupo .titulo {
+  color: #ccc;
+  font-weight: bold;
+}
+
+.grupo button {
+  background: #2a2a2a;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.grupo button:hover {
+  background: #FF6E58;
+}
+
+/* Días */
+.dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dias button {
+  background: #2a2a2a;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dias button.activo {
+  background: #FF6E58;
+}
+
+.dias button:hover {
+  background: #FF6E58;
+}
+
+/* Cines */
+.cines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.cine {
+  background: #0e2452;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cine:hover {
+  background: #FF6E58;
+}
+
+/* === BLOQUE INFERIOR DE INFORMACIÓN === */
+.info-pelicula {
+  margin-top: 60px;
+  background: #121212;
+  color: #fff;
+  padding: 40px 20px 60px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.info-pelicula h2 {
+  color: #FF6E58;
+  margin-bottom: 15px;
+}
+
+/* Reutiliza los estilos anteriores de .datos-tecnicos y .disponibilidad */
+/* === AJUSTE DE IMAGEN === */
+.detalle-imagen img {
+  width: 85%; /* más chica que antes */
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  display: block;
+  margin: 0 auto; /* centrada */
+}
+
+/* === VIDEO DEL TRAILER === */
+.detalle-video {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.detalle-video h2 {
+  color: #FF6E58;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.video-contenedor {
+  position: relative;
+  padding-bottom: 56.25%; /* relación 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.video-contenedor iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* === tickets, asientos y pagos === */
+/* === PÁGINAS DE COMPRA === */
+.pasos-compra {
+  margin-top: 110px; /* para no tapar la navbar fija */
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.paso {
+  color: #888;
+}
+
+.paso.activo {
+  color: #FF6E58;
+}
+
+.contenedor-compra {
+  max-width: 1100px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+.bloque-compra {
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 20px;
+  color: #fff;
+}
+
+.resumen-compra {
+  background: #0f0f0f;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.resumen-compra h3 {
+  margin-bottom: 10px;
+  color: #FF6E58;
+}
+
+.resumen-compra p {
+  margin: 5px 0;
+}
+
+/* Botón grande continuar */
+.btn-continuar {
+  margin-top: 20px;
+  display: inline-block;
+  background: #FF6E58;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-continuar:hover {
+  background: #ff856f;
+}
+
+/* === TABLA DE TICKETS === */
+.tabla-tickets {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.tabla-tickets th,
+.tabla-tickets td {
+  border-bottom: 1px solid #333;
+  padding: 8px;
+}
+
+.tabla-tickets th {
+  text-align: left;
+  color: #ccc;
+}
+
+/* === ASIENTOS === */
+.mapa-asientos {
+  margin-top: 15px;
+}
+
+.pantalla {
+  background: #ccc;
+  color: #111;
+  text-align: center;
+  padding: 6px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+.grid-asientos {
+  display: grid;
+  grid-template-columns: repeat(12, 20px);
+  gap: 6px;
+  justify-content: center;
+}
+
+.asiento {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  background: #ddd;
+  cursor: pointer;
+  border: 1px solid #999;
+}
+
+.asiento.ocupado {
+  background: #555;
+  cursor: not-allowed;
+}
+
+.asiento.seleccionado {
+  background: #FF6E58;
+  border-color: #ffb09d;
+}
+
+.leyenda-asientos {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* === FORMULARIO DE PAGO (DATOS PERSONALES) === */
+.form-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.form-datos label {
+  font-size: 0.9rem;
+}
+
+.form-datos input {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  background: #222;
+  color: #fff;
+}
+
+.form-datos input::placeholder {
+  color: #aaa;
+}
+
+.form-datos small {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contenedor-compra {
+    grid-template-columns: 1fr;
+  }
+}
+/* === FORMULARIO DE TARJETA === */
+.form-datos h3 {
+  margin-top: 25px;
+  color: #FF6E58;
+}
+
+.fila-pago {
+  display: flex;
+  gap: 20px;
+}
+
+.fila-pago div {
+  flex: 1;
+}
+
+#tarjeta, #nombre-titular, #vencimiento, #cvv {
+  letter-spacing: 2px;
+}

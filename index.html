@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinefilos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+  <div class="contenedor">
+    <div class="nav-izquierda">
+      <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <span>CINEFILOS</span>
+      </div>
+    </div>
+
+    <nav class="nav-centro">
+      <ul>
+        <li><a href="#">INICIO</a></li>
+        <li><a href="#">CARTELERA</a></li>
+        <li><a href="#">PRÓXIMOS ESTRENOS</a></li>
+        <li><a href="#">AYUDA</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-derecha">
+      <label for="icono-busqueda" class="icono-busqueda">
+        <img src="search.png" alt="Buscar">
+      </label>
+      <input type="checkbox" id="icono-busqueda">
+      <div class="caja-busqueda">
+        <input type="text" placeholder="Buscar...">
+      </div>
+    </div>
+  </div>
+</header>
+
+  <!-- Slider -->
+ <section class="slider">
+  <div class="slides">
+    <div class="slide active"><img src="telefono.jpg"></div>
+    <div class="slide"><img src="kimetsu-no-yaiba.png"></div>
+    <div class="slide"><img src="cinconochesconfreid.png"></div>
+  </div>
+ <!-- Flechas -->
+  <button class="anterior"><img src="flechaizquierda.png"></button>
+  <button class="siguiente"><img src="flechaderecha.png"></button>
+ <!-- Puntos -->
+  <div class="puntos"></div>
+</section>
+
+
+  <!-- Cartelera -->
+ <main class="cartelera">
+  <a href="pelicula.html" class="pelicula">
+    <img src="img-de-ejemploazul.jpg" alt="Chainsaw Man">
+    <h3>Chainsaw Man: La Película</h3>
+  </a>
+
+    <a href="pelicula1.html"class="pelicula">
+      <img src="img-de-ejemploroja.jpg" alt="Good Boy">
+      <h3>Good Boy</h3>
+    </a>
+
+    <a href="pelicula1.html" class="pelicula">
+      <img src="img-de-ejemploroja.jpg" alt="Springsteen">
+      <h3>Springsteen: Música y Vida</h3>
+    </a>
+
+    <a href="pelicula1.html" class="pelicula">
+      <img src="img-de-ejemploazul.jpg" alt="Springsteen">
+      <h3>Springsteen: Música y Vida</h3>
+    </a>
+
+    <a href="pelicula1.html" class="pelicula">
+      <img src="img-de-ejemploazul.jpg" alt="Springsteen">
+      <h3>Springsteen: Música y Vida</h3>
+    </a>
+
+    <a href="pelicula1.html" class="pelicula">
+      <img src="img-de-ejemploazul.jpg" alt="Springsteen">
+      <h3>Springsteen: Música y Vida</h3>
+    </a>
+  </main>
+
+
+<section class="proximos-estrenos contenedor-slider">
+  <h2>PRÓXIMOS ESTRENOS</h2>
+
+  <button class="boton-slider anterior">&#10094;</button>
+
+  <div class="slider-horizontal">
+    <div class="pelicula">
+      <div class="etiqueta">PREVENTA</div>
+      <img src="img-de-ejemploroja.jpg" alt="Pompo">
+      <p>La Guerra de los Mapaches</p>
+    </div>
+
+    <div class="pelicula">
+      <div class="etiqueta">PREVENTA</div>
+      <img src="img-de-ejemploazul.jpg" alt="Depredador">
+      <p>Depredador: Tierras Salvajes</p>
+    </div>
+
+    <div class="pelicula">
+      <div class="etiqueta">PREVENTA</div>
+      <img src="img-de-ejemploroja.jpg" alt="J-Hope">
+      <p>J-Hope Tour 'HOP'</p>
+    </div>
+
+    <div class="pelicula">
+      <img src="img-de-ejemploazul.jpg" alt="Un buen ladrón">
+      <p>Un buen ladrón</p>
+    </div>
+
+    <div class="pelicula">
+      <img src="img-de-ejemploroja.jpg" alt="Matate, Amor">
+      <p>Matate, Amor</p>
+    </div>
+
+    <div class="pelicula">
+      <img src="img-de-ejemploazul.jpg" alt="Paw Patrol">
+      <p>Paw Patrol: Especial Espacial</p>
+    </div>
+  </div>
+
+  <button class="boton-slider siguiente">&#10095;</button>
+</section>
+
+  <footer class="pie-pagina">
+  <div class="contenedor-footer">
+    <div class="columna">
+      <h3>Cinefilos</h3>
+      <p>Tu espacio para descubrir los últimos estrenos, clásicos y próximos lanzamientos.</p>
+    </div>
+
+    <div class="columna">
+      <h3>Enlaces rápidos</h3>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Cartelera</a></li>
+        <li><a href="#">Ayuda</a></li>
+      </ul>
+    </div>
+
+    <div class="columna">
+      <h3>Contacto</h3>
+      <p>📍 Buenos Aires, Argentina</p>
+      <p>📧 contacto@cinefilos.com</p>
+    </div>
+  </div>
+
+  <div class="copy">
+    <p>&copy; 2025 Cinefilos — Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

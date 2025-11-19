@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comprar tickets - Cinefilos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVBAR (igual a la de siempre) -->
+  <header class="navbar">
+    <!-- ... tu navbar de siempre ... -->
+  </header>
+
+  <!-- PASOS -->
+  <div class="pasos-compra">
+    <span class="paso activo">1. Tickets</span>
+    <span class="paso">2. Ubicaciones</span>
+    <span class="paso">3. Datos</span>
+  </div>
+
+  <main class="contenedor-compra">
+    <!-- BLOQUE PRINCIPAL -->
+    <section class="bloque-compra">
+      <h2>Teléfono Negro 2 Subt</h2>
+      <p>Función: <strong>Mié. 5 Nov. 18:00</strong> · CINEFILOS RECOLETA 3</p>
+      <p style="margin-top:10px;">Seleccione la cantidad y tipo de tickets.</p>
+
+      <table class="tabla-tickets">
+        <thead>
+          <tr>
+            <th>Tipo de ticket</th>
+            <th>Costo</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Promo 50% Descuento</td>
+            <td>$ 7.800,00</td>
+            <td><input type="number" min="0" max="6" value="1"></td>
+          </tr>
+          <tr>
+            <td>Entrada general</td>
+            <td>$ 15.600,00</td>
+            <td><input type="number" min="0" max="6" value="0"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <a href="asientos.html" class="btn-continuar">Continuar</a>
+    </section>
+
+    <!-- RESUMEN -->
+    <aside class="resumen-compra">
+      <h3>Sus compras</h3>
+      <p><strong>Película:</strong> Teléfono Negro 2 Subt</p>
+      <p><strong>Cine:</strong> Cinefilos Recoleta 3</p>
+      <p><strong>Fecha:</strong> Mié. 5 Nov. 18:00</p>
+      <hr style="border-color:#333; margin:10px 0;">
+      <p><strong>Total aproximado:</strong> $ 7.800,00</p>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pie-pagina">
+    <!-- ... tu footer ... -->
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
